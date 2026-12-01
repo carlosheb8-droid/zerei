@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Política de Privacidade do Zerei, app de apoio para parar de usar vape.">
+  <title>Privacidade · Zerei</title>
+  <style>
+    :root { color-scheme:light; --bg:#F3F6FA; --card:#FFFFFF; --ink:#171B24; --text:#4F5664; --muted:#525968; --line:#E1E6ED; --peca:#ECF0F5; --accent:#2361C4; --accent-soft:#E7EFFB; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { margin:0; background:var(--bg); color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+    .capa { padding:clamp(28px,7vw,56px) 0 clamp(40px,8vw,64px); }
+    .dentro { width:min(840px,calc(100% - 32px)); margin:0 auto; }
+    .marca { display:inline-block; font-size:24px; font-weight:800; letter-spacing:-.03em; color:var(--accent); text-decoration:none; margin:0 0 22px; }
+    .selo { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+      background:var(--accent-soft); border-radius:999px; padding:5px 12px; margin-bottom:14px; }
+    h1 { color:var(--ink); font-size:clamp(28px,6.5vw,42px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:0; text-wrap:balance; }
+    .versao { color:var(--muted); font-size:14.5px; margin:12px 0 0; }
+    main { width:min(840px,calc(100% - 32px)); margin:-24px auto 0; padding:clamp(22px,6vw,52px);
+      background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 18px 50px rgba(23,27,36,.05); }
+    h2 { color:var(--ink); font-size:clamp(19px,3.4vw,22px); font-weight:800; letter-spacing:-.02em; line-height:1.25;
+      margin:40px 0 12px; padding-top:22px; border-top:1px solid var(--line); text-wrap:balance; scroll-margin-top:16px; }
+    h3 { color:var(--ink); font-size:16.5px; font-weight:700; margin:24px 0 6px; }
+    p, li { text-wrap:pretty; }
+    p { margin:0 0 14px; }
+    ul, ol { padding-left:22px; margin:0 0 14px; }
+    li { margin:7px 0; }
+    strong { color:var(--ink); font-weight:700; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    .resumo { margin:0 0 8px; padding:20px 22px; background:var(--accent-soft); border-radius:18px; }
+    .resumo ol { margin:0; }
+    .rotulo { display:block; font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+    .indice { margin:26px 0 0; padding:20px 22px; background:var(--bg); border:1px solid var(--line); border-radius:18px; }
+    .indice .rotulo { color:var(--muted); }
+    .indice ol { margin:0; columns:2; column-gap:32px; font-size:15px; }
+    .indice li { margin:5px 0; break-inside:avoid; }
+    .indice a { text-decoration:none; }
+    .indice a:hover { text-decoration:underline; }
+    .aviso { margin:18px 0; padding:18px 20px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:14px; }
+    .aviso p:last-child, .aviso ul:last-child { margin-bottom:0; }
+    .tabela { margin:16px 0 18px; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+    table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.55; }
+    th, td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    tr:last-child td { border-bottom:0; }
+    th { color:var(--ink); background:var(--bg); font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+    td:first-child { color:var(--ink); font-weight:600; }
+    footer { width:min(840px,calc(100% - 32px)); margin:0 auto; padding:28px 0 48px; color:var(--muted); font-size:14.5px; }
+    footer nav { display:flex; flex-wrap:wrap; gap:8px 20px; margin-bottom:10px; }
+    footer a { font-weight:700; text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+    footer a[aria-current] { color:var(--ink); }
+    footer p { margin:0 0 6px; }
+    @media (max-width:640px) {
+      .indice ol { columns:1; }
+      /* Em tela estreita cada linha da tabela vira um bloco, com o nome da coluna em cima do valor. */
+      table, thead, tbody, tr, th, td { display:block; }
+      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+      tr { padding:12px 14px; border-bottom:1px solid var(--line); }
+      tr:last-child { border-bottom:0; }
+      td { padding:0; border:0; }
+      td + td { margin-top:8px; }
+      td::before { content:attr(data-rotulo); display:block; font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+    }
+    @media print {
+      body { background:#fff; }
+      main { margin:0; border:0; box-shadow:none; padding:0; }
+      .indice, footer nav { display:none; }
+      .tabela { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+<header class="capa">
+  <div class="dentro">
+    <a class="marca" href="https://carlosheb8-droid.github.io/zerei/">Zerei</a><br>
+    <span class="selo">Documento legal</span>
+    <h1>Política de Privacidade do Zerei</h1>
+    <p class="versao">Versão 1.0, de 1 de dezembro de 2026.</p>
+  </div>
+</header>
+<main>
+
+  <div class="resumo">
+    <span class="rotulo">O essencial, em cinco linhas</span>
+    <ol>
+      <li>Seus registros ficam no seu iPhone. O Zerei não tem servidor próprio e não recebe o que você registra.</li>
+      <li>Não há conta, login, e-mail nem medição de uso.</li>
+      <li>Para a assinatura, a Apple e o RevenueCat recebem o histórico de compra e um código anônimo. Nunca o seu cartão.</li>
+      <li>Não vendemos dados, não mostramos anúncios e não rastreamos você.</li>
+      <li>Você exporta e apaga tudo no próprio app, quando quiser.</li>
+    </ol>
+  </div>
+
+  <nav class="indice" aria-label="Índice">
+    <span class="rotulo">Índice</span>
+    <ol>
+      <li><a href="#controlador">Quem é o controlador</a></li>
+      <li><a href="#dados">Que dados existem e onde ficam</a></li>
+      <li><a href="#origem">De onde vêm</a></li>
+      <li><a href="#finalidades">Para que são usados e com que base legal</a></li>
+      <li><a href="#compartilhamento">Com quem compartilhamos</a></li>
+      <li><a href="#internacional">Transferência internacional</a></li>
+      <li><a href="#prazos">Por quanto tempo</a></li>
+      <li><a href="#direitos">Seus direitos e como exercê-los no app</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+      <li><a href="#criancas">Crianças e adolescentes</a></li>
+      <li><a href="#incidentes">Incidentes</a></li>
+      <li><a href="#mudancas">Mudanças nesta política</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="controlador">1. Quem é o controlador</h2>
+  <p>O Zerei é um aplicativo de apoio para adultos que querem parar de usar cigarro eletrônico (vape). Para os efeitos da Lei nº 13.709/2018 (Lei Geral de Proteção de Dados, LGPD), o controlador dos dados tratados pelo app é o responsável pelo aplicativo (Alvor Labs), contatável em <a href="mailto:alvorlabs@icloud.com">alvorlabs@icloud.com</a>. O mesmo endereço é o canal do encarregado (artigo 41 da LGPD).</p>
+
+  <h2 id="dados">2. Que dados existem e onde ficam</h2>
+  <h3>2.1. No seu iPhone (não chegam a nós)</h3>
+  <div class="tabela">
+    <table>
+      <thead><tr><th>Categoria</th><th>Exemplos</th></tr></thead>
+      <tbody>
+        <tr><td data-rotulo="Categoria">Seu plano</td><td data-rotulo="Exemplos">data de parada, há quanto tempo usa vape, quanto tempo depois de acordar usa, tentativas anteriores, gasto por semana, gatilhos, motivos para parar, meta de sequência</td></tr>
+        <tr><td data-rotulo="Categoria">Seu dia a dia</td><td data-rotulo="Exemplos">vontades registradas e quanto tempo duraram, usos registrados ("Usei o vape") e o que puxou cada um, check-ins com humor e intensidade da vontade, missões feitas</td></tr>
+        <tr><td data-rotulo="Categoria">Escolhas no app</td><td data-rotulo="Exemplos">cofrinho e prêmio, nome e aparência da nuvem, cor do app, horário dos lembretes, vibração</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Uso de nicotina, humor e vontade são <strong>dados de saúde</strong>, que a LGPD trata como dados sensíveis (artigo 5º, II). Eles ficam <strong>só no armazenamento do app no seu aparelho</strong>. O Zerei não tem servidor, não envia esses dados para ninguém e nós não temos acesso a eles.</p>
+  <p>Os lembretes são avisos locais: o próprio iPhone os agenda, sem servidor de notificação.</p>
+
+  <h3>2.2. Fora do aparelho (só para a assinatura e as atualizações)</h3>
+  <div class="tabela">
+    <table>
+      <thead><tr><th>Quem recebe</th><th>O que recebe</th></tr></thead>
+      <tbody>
+        <tr><td data-rotulo="Quem recebe">Apple (App Store)</td><td data-rotulo="O que recebe">a compra, a forma de pagamento e a cobrança, na sua conta Apple. O app nunca vê o cartão</td></tr>
+        <tr><td data-rotulo="Quem recebe">RevenueCat</td><td data-rotulo="O que recebe">um código anônimo criado pelo app no aparelho, o histórico de compras e de assinatura (plano, datas, situação), país e moeda da loja, modelo e versão do sistema e do app, e o código de atribuição do Apple Ads (que diz se a instalação veio de um anúncio da Apple, sem identificar você)</td></tr>
+        <tr><td data-rotulo="Quem recebe">Expo (atualizações)</td><td data-rotulo="O que recebe">ao abrir o app, o pedido de atualização com a versão do app, o canal e um código técnico do aparelho usado para liberar correções aos poucos</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Nenhum desses serviços recebe os seus registros do item 2.1.</p>
+
+  <h2 id="origem">3. De onde vêm</h2>
+  <p>De você, no cadastro inicial e no uso do app; do aparelho, para os dados técnicos; da Apple, para a situação da assinatura. Não compramos listas e não juntamos o seu perfil com dados de outras fontes.</p>
+
+  <h2 id="finalidades">4. Para que são usados e com que base legal</h2>
+  <div class="tabela">
+    <table>
+      <thead><tr><th>Finalidade</th><th>Dados</th><th>Base legal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-rotulo="Finalidade">Fazer o app funcionar no seu aparelho: contar dias, pontos e dinheiro, mostrar marcos, montar missões e lembretes</td>
+          <td data-rotulo="Dados">os do item 2.1</td>
+          <td data-rotulo="Base legal">os dados ficam com você, no aparelho, e são tratados pelo próprio app a seu pedido; para a parte sensível, consentimento dado ao preencher e registrar (art. 11, I)</td>
+        </tr>
+        <tr>
+          <td data-rotulo="Finalidade">Liberar e manter a assinatura, restaurar a compra e evitar fraude</td>
+          <td data-rotulo="Dados">os do RevenueCat e da Apple</td>
+          <td data-rotulo="Base legal">execução de contrato (art. 7º, V) e legítimo interesse (art. 7º, IX)</td>
+        </tr>
+        <tr>
+          <td data-rotulo="Finalidade">Saber de onde vêm as assinaturas (atribuição do Apple Ads)</td>
+          <td data-rotulo="Dados">código de atribuição do Apple Ads</td>
+          <td data-rotulo="Base legal">legítimo interesse (art. 7º, IX), sem identificar você</td>
+        </tr>
+        <tr>
+          <td data-rotulo="Finalidade">Entregar correções do app</td>
+          <td data-rotulo="Dados">dados técnicos para a Expo</td>
+          <td data-rotulo="Base legal">execução de contrato (art. 7º, V)</td>
+        </tr>
+        <tr>
+          <td data-rotulo="Finalidade">Responder quando você nos escreve</td>
+          <td data-rotulo="Dados">seu e-mail e a mensagem</td>
+          <td data-rotulo="Base legal">legítimo interesse (art. 7º, IX)</td>
+        </tr>
+        <tr>
+          <td data-rotulo="Finalidade">Cumprir obrigação legal e defender direitos</td>
+          <td data-rotulo="Dados">o mínimo necessário</td>
+          <td data-rotulo="Base legal">art. 7º, II e VI</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="aviso">
+    <p><strong>O que nunca fazemos:</strong> vender dados; mostrar anúncios; usar dados para publicidade direcionada; rastrear você em outros apps ou sites; compartilhar dados de saúde para obter vantagem econômica (art. 11, §4º); mandar dados para empregador, plano de saúde, seguradora ou fabricante de vape ou de nicotina.</p>
+  </div>
+
+  <h2 id="compartilhamento">5. Com quem compartilhamos</h2>
+  <div class="tabela">
+    <table>
+      <thead><tr><th>Operador</th><th>Para quê</th><th>O que recebe</th></tr></thead>
+      <tbody>
+        <tr><td data-rotulo="Operador">Apple Inc.</td><td data-rotulo="Para quê">processar a compra e a assinatura</td><td data-rotulo="O que recebe">o que a sua conta Apple já tem</td></tr>
+        <tr><td data-rotulo="Operador">RevenueCat, Inc.</td><td data-rotulo="Para quê">confirmar a assinatura, restaurar a compra, painel de assinaturas</td><td data-rotulo="O que recebe">item 2.2</td></tr>
+        <tr><td data-rotulo="Operador">Expo (650 Industries, Inc.)</td><td data-rotulo="Para quê">entregar atualizações do app</td><td data-rotulo="O que recebe">item 2.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Também podemos ter de entregar dados por ordem judicial. Como os registros do item 2.1 não saem do seu aparelho, nós não os temos para entregar.</p>
+
+  <h2 id="internacional">6. Transferência internacional</h2>
+  <p>Apple, RevenueCat e Expo processam dados nos Estados Unidos. A transferência se apoia no artigo 33 da LGPD (cumprimento de contrato e garantias dadas pelos operadores).</p>
+
+  <h2 id="prazos">7. Por quanto tempo</h2>
+  <div class="tabela">
+    <table>
+      <thead><tr><th>Dado</th><th>Prazo</th></tr></thead>
+      <tbody>
+        <tr><td data-rotulo="Dado">Registros no aparelho</td><td data-rotulo="Prazo">até você apagar no app ou apagar o app</td></tr>
+        <tr><td data-rotulo="Dado">Rascunho do cadastro inicial de quem não terminou</td><td data-rotulo="Prazo">apagado sozinho depois de 30 dias sem abrir o app</td></tr>
+        <tr><td data-rotulo="Dado">Histórico da assinatura no RevenueCat</td><td data-rotulo="Prazo">enquanto a assinatura existir e pelo prazo legal de guarda de registros de consumo e fiscais</td></tr>
+        <tr><td data-rotulo="Dado">E-mails de suporte</td><td data-rotulo="Prazo">pelo tempo do atendimento e até 5 anos, para defesa em caso de reclamação</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="direitos">8. Seus direitos e como exercê-los no app</h2>
+  <p>Pela LGPD (artigo 18), você pode confirmar se tratamos seus dados, acessar, corrigir, pedir a eliminação, a portabilidade e informações sobre compartilhamento, e revogar o consentimento. No Zerei:</p>
+  <ul>
+    <li><strong>ver e corrigir:</strong> tudo está nas telas do app; os dados do cadastro se corrigem em Perfil &gt; Meus dados;</li>
+    <li><strong>levar com você:</strong> Perfil &gt; <strong>Exportar meus dados</strong> gera um arquivo com os seus registros. Ele não é criptografado: guarde com cuidado;</li>
+    <li><strong>apagar:</strong> Perfil &gt; <strong>Apagar meus dados</strong> tira do aparelho dias, pontos, medalhas, escudos e registros. Não dá para desfazer. A assinatura continua na Apple até você cancelar;</li>
+    <li><strong>dados do RevenueCat:</strong> escreva para <a href="mailto:alvorlabs@icloud.com">alvorlabs@icloud.com</a> e pedimos a exclusão ao RevenueCat. Como o código é anônimo, pode ser preciso o comprovante da compra da Apple para achar o registro;</li>
+    <li>respondemos em até 15 dias. Você também pode reclamar à ANPD (<a href="https://www.gov.br/anpd/">gov.br/anpd</a>).</li>
+  </ul>
+
+  <h2 id="seguranca">9. Segurança</h2>
+  <p>Os dados do item 2.1 ficam no armazenamento do app, protegido pelo iOS e pela senha do seu aparelho. A comunicação com Apple, RevenueCat e Expo é criptografada em trânsito. Nenhuma chave secreta fica dentro do app. Para relatar uma falha de segurança, escreva para <a href="mailto:alvorlabs@icloud.com">alvorlabs@icloud.com</a>.</p>
+
+  <h2 id="criancas">10. Crianças e adolescentes</h2>
+  <p>O Zerei é para maiores de 18 anos, e a classificação na App Store é 18+. Não buscamos dados de menores. Como os registros ficam no aparelho, não temos como saber a idade de quem usa; se você souber de um menor usando o app, escreva para nós.</p>
+
+  <h2 id="incidentes">11. Incidentes</h2>
+  <p>Se houver incidente de segurança que possa trazer risco ou dano relevante, comunicamos à ANPD e às pessoas afetadas, como manda o artigo 48 da LGPD.</p>
+
+  <h2 id="mudancas">12. Mudanças nesta política</h2>
+  <p>Se o app passar a coletar algo novo (por exemplo, backup na nuvem ou conta), esta política muda <strong>antes</strong>, e avisamos dentro do app. Quando a lei pedir, pedimos de novo o seu consentimento. A versão e a data ficam no topo.</p>
+
+  <h2 id="contato">13. Contato</h2>
+  <p><a href="mailto:alvorlabs@icloud.com">alvorlabs@icloud.com</a></p>
+
+</main>
+<footer>
+  <nav aria-label="Páginas do Zerei">
+    <a href="https://carlosheb8-droid.github.io/zerei/termos/">Termos de uso</a>
+    <a href="https://carlosheb8-droid.github.io/zerei/privacidade/" aria-current="page">Privacidade</a>
+    <a href="https://carlosheb8-droid.github.io/zerei/suporte/">Suporte</a>
+  </nav>
+  <p>Zerei · Política de Privacidade · versão 1.0 · 1 de dezembro de 2026.</p>
+</footer>
+</body>
+</html>
