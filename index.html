@@ -2,39 +2,220 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="robots" content="index,follow">
-  <meta name="description" content="Zerei: termos de uso, privacidade e suporte.">
-  <title>Zerei</title>
+  <title>Zerei: parar de vapear</title>
+  <meta name="description" content="App para adultos que querem largar o vape: ajuda na hora da vontade, seus dias, a sua economia e marcos de saúde com fonte.">
+  <meta name="theme-color" content="#1B2A52">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Zerei: parar de vapear">
+  <meta property="og:description" content="Largue o vape, um dia de cada vez.">
+  <meta property="og:image" content="https://carlosheb8-droid.github.io/zerei/img/compartilhar.jpg">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preload" href="fontes/titulo.ttf" as="font" type="font/ttf" crossorigin>
   <style>
-    :root { color-scheme:light; --bg:#F3F6FA; --card:#FFFFFF; --ink:#171B24; --text:#4F5664; --muted:#525968; --line:#E1E6ED; --accent:#2361C4; --accent-soft:#E7EFFB; }
-    * { box-sizing:border-box; }
-    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-    body { margin:0; background:var(--bg); color:var(--text);
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
-    .dentro { width:min(560px,calc(100% - 32px)); margin:0 auto; padding:clamp(40px,10vw,88px) 0 48px; }
-    h1 { color:var(--accent); font-size:clamp(34px,9vw,48px); font-weight:800; letter-spacing:-.03em; line-height:1.05; margin:0 0 28px; }
-    ul { list-style:none; padding:0; margin:0; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
-    li + li { border-top:1px solid var(--line); }
-    li a { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:56px; padding:14px 20px;
-      color:var(--ink); font-weight:700; text-decoration:none; }
-    li a::after { content:"›"; color:var(--accent); font-size:22px; line-height:1; }
-    li a:hover, li a:focus-visible { background:var(--accent-soft); }
-    p { margin:22px 0 0; color:var(--muted); font-size:14.5px; }
-    p a { color:var(--accent); font-weight:700; text-decoration:none; }
+    @font-face { font-family:Titulo; src:url(fontes/titulo.ttf); font-weight:800; font-display:swap; }
+    @font-face { font-family:Forte; src:url(fontes/forte.ttf); font-weight:700; font-display:swap; }
+    @font-face { font-family:Corpo; src:url(fontes/corpo.ttf); font-weight:500; font-display:swap; }
+    :root { color-scheme:light; --bg:#F3F6FA; --card:#FFF; --ink:#171B24; --ink2:#4F5664; --linha:#E1E6ED; --azul:#2361C4; --noite:#16223C; --noite-2:#2C3B5C;
+      --claro:#9EC2F7; --foco:#0F1830; --tarde:#1B2A52; --tarde-pe:#203C78; --sobre:#FFF; --apoio:rgba(255,255,255,.8); }
+    * { box-sizing:border-box; margin:0; }
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--ink2); font:500 17px/1.55 Corpo,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; overflow-x:clip; }
+    img { display:block; max-width:100%; height:auto; }
+    a { color:var(--azul); }
+    h1,h2 { font-family:Titulo,-apple-system,"Segoe UI",sans-serif; font-weight:800; letter-spacing:-.03em; line-height:1.06; text-wrap:balance; color:var(--ink); }
+    h1 { font-size:clamp(40px,9.6vw,76px); color:var(--sobre); }
+    h2 { font-size:clamp(31px,6.2vw,50px); }
+    h3 { font:700 19px/1.3 Forte,-apple-system,sans-serif; color:var(--ink); }
+    em { font-style:normal; color:var(--azul); }
+    p { text-wrap:pretty; }
+    .junto { white-space:nowrap; }
+    .dentro { width:100%; max-width:1080px; margin:0 auto; padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)); }
+    .pular { position:absolute; left:-999px; }
+    .pular:focus { left:16px; top:16px; background:#fff; padding:12px 16px; border-radius:12px; z-index:9; }
+
+    .capa { background:radial-gradient(ellipse 90% 45% at 50% 100%,var(--tarde-pe),transparent 70%),radial-gradient(ellipse 70% 40% at 85% 0%,var(--noite-2),transparent 70%),linear-gradient(180deg,var(--tarde),var(--noite) 55%,var(--foco)); color:var(--apoio); overflow:hidden; }
+    .capa em { color:var(--claro); }
+    .topo { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:14px; }
+    .marca { display:flex; align-items:center; gap:10px; min-height:48px; font:700 25px/1 Forte,sans-serif; letter-spacing:-.03em; color:var(--sobre); text-decoration:none; }
+    .marca svg { width:30px; height:23px; }
+    .topo nav a { color:var(--sobre); text-decoration:none; font:700 15px/1 Forte,sans-serif; display:inline-block; padding:16px 4px; }
+    .abre { display:grid; grid-template-columns:minmax(0,1fr); gap:36px; padding-top:clamp(20px,5vw,56px); }
+    .abre p { font-size:19px; margin-top:18px; max-width:30em; }
+    .selo { display:inline-flex; align-items:center; min-height:52px; padding:12px 24px; margin-top:26px; border-radius:999px; background:rgba(255,255,255,.14); color:var(--sobre); font:700 17px/1.2 Forte,sans-serif; }
+    a.selo { background:var(--sobre); color:var(--tarde); text-decoration:none; }
+    .abre .miudo { font-size:15px; margin-top:12px; }
+    .iphone { width:min(100%,330px); margin:0 auto; border-radius:52px; padding:8px; background:linear-gradient(150deg,#4a4a4e,#141415 38%,#202022); box-shadow:0 34px 70px rgba(5,10,24,.4); }
+    .iphone .tela { display:block; overflow:hidden; border-radius:44px; aspect-ratio:440/956; }
+    .iphone img { width:100%; }
+    .capa .iphone { padding-bottom:0; border-radius:52px 52px 0 0; }
+    .capa .iphone .tela { aspect-ratio:440/848; border-radius:44px 44px 0 0; }
+    .exemplo { display:block; text-align:center; margin-top:14px; font-size:14px; color:var(--ink2); }
+    .capa .exemplo { margin:0 0 14px; color:var(--apoio); }
+
+    .secao { padding-block:clamp(64px,10vw,116px); }
+    .secao.ceu { background:linear-gradient(180deg,#DCE8F7,#E7EFFB); }
+    .par { display:grid; grid-template-columns:minmax(0,1fr); gap:40px; align-items:center; }
+    .par > * { min-width:0; }
+    .par p { margin-top:16px; font-size:18px; max-width:32em; }
+    .cartao { border-radius:26px; overflow:hidden; box-shadow:0 22px 50px rgba(22,34,60,.16); width:min(100%,460px); margin:0 auto; }
+    .cartao img { width:100%; }
+    .corpo { margin-top:28px; padding:0; list-style:none; background:var(--card); border:1px solid var(--linha); border-radius:24px; overflow:hidden; }
+    .corpo li { display:grid; gap:4px; padding:18px 22px; }
+    .corpo li + li { border-top:1px solid var(--linha); }
+    .corpo b { font:700 19px/1.3 Forte,sans-serif; color:var(--ink); }
+    .corpo a { font-size:15px; padding-block:12px; justify-self:start; }
+    .nota { margin-top:18px; font-size:16px; max-width:44em; }
+    .noite { background:linear-gradient(180deg,var(--noite),var(--foco)); color:var(--apoio); }
+    .noite h2,.noite h3 { color:var(--sobre); }
+    .noite em,.noite a { color:var(--claro); }
+    .noite a { display:inline-block; padding-block:10px; }
+    .duas { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-top:30px; }
+    .duas > div { background:rgba(255,255,255,.07); border-radius:22px; padding:22px; }
+    .duas p { margin-top:6px; }
+    details { background:var(--card); border:1px solid var(--linha); border-radius:20px; }
+    details + details { margin-top:10px; }
+    summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:60px; padding:16px 20px; font:700 17px/1.35 Forte,sans-serif; color:var(--ink); }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; color:var(--azul); font-size:24px; line-height:1; flex:none; }
+    details[open] summary::after { content:"\00d7"; }
+    details p { padding:0 20px 20px; }
+    .perguntas { max-width:760px; margin-top:28px; }
+    footer { padding-block:32px 48px; font-size:15px; border-top:1px solid var(--linha); }
+    footer ul { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:0 24px; margin-bottom:10px; }
+    footer ul a { display:inline-block; padding:14px 0; font:700 16px/1.2 Forte,sans-serif; text-decoration:none; }
+    footer p + p { margin-top:8px; }
+    footer p a { display:inline-block; padding-block:14px; }
+    footer p { text-wrap:balance; }
+    :focus-visible { outline:3px solid var(--azul); outline-offset:3px; border-radius:8px; }
+    .capa :focus-visible { outline-color:var(--claro); }
+    @media (min-width:820px) {
+      .abre { grid-template-columns:1.15fr .85fr; align-items:start; }
+      .abre .texto { padding-top:40px; }
+      .par { grid-template-columns:1fr 1fr; gap:72px; }
+      .par.vira > :first-child { order:2; }
+      .duas { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .corpo li { grid-template-columns:120px 1fr 110px; align-items:baseline; gap:20px; }
+      .corpo a { justify-self:end; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
 <body>
-  <div class="dentro">
-    <h1>Zerei</h1>
-    <ul>
-      <li><a href="https://carlosheb8-droid.github.io/zerei/termos/">Termos de uso</a></li>
-      <li><a href="https://carlosheb8-droid.github.io/zerei/privacidade/">Privacidade</a></li>
-      <li><a href="https://carlosheb8-droid.github.io/zerei/suporte/">Suporte</a></li>
-    </ul>
-    <p>Contato: <a href="mailto:alvorlabs@icloud.com">alvorlabs@icloud.com</a></p>
-  </div>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <header class="capa">
+    <div class="dentro">
+      <div class="topo">
+        <a class="marca" href="./"><svg viewBox="2 2 28 21" aria-hidden="true"><path d="M9 21H23A5.5 5.5 0 0 0 24.6 10.3A7.5 7.5 0 0 0 10.2 9.2A6.2 6.2 0 0 0 9 21Z" fill="#9EC2F7"/></svg>Zerei</a>
+        <nav aria-label="Página"><a href="#perguntas">Perguntas</a></nav>
+      </div>
+      <div class="abre">
+        <div class="texto">
+          <h1>Largue o&nbsp;vape,<br><em>um&nbsp;dia</em> de cada&nbsp;vez.</h1>
+          <p>Ajuda na hora da vontade, seus dias, a sua economia e o que muda no corpo. Num app&nbsp;só.</p>
+          <!-- QUANDO O APP ESTIVER NO AR: trocar o span por <a class="selo" href="https://apps.apple.com/br/app/id6838395754">Baixar na App Store</a> -->
+          <span class="selo">Em breve na App&nbsp;Store</span>
+          <p class="miudo">Para iPhone. Para maiores de 18&nbsp;anos.</p>
+        </div>
+        <div>
+          <span class="exemplo">Tela do app com dados de&nbsp;exemplo</span>
+          <div class="iphone"><span class="tela"><img src="img/inicio.webp" width="880" height="1912" alt="Tela inicial do Zerei: 31 dias sem vape, os botões Deu vontade e Usei o vape e o cofrinho com R$ 405."></span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao">
+      <div class="dentro par">
+        <div>
+          <h2>Bateu a vontade? <em>Um&nbsp;toque.</em></h2>
+          <p>O botão Deu vontade abre uma respiração guiada. Para ocupar as mãos e a cabeça, há as Bolhas desde o primeiro dia e mais quatro jogos calmos, que abrem conforme você sobe de&nbsp;nível.</p>
+          <p>No fim, o app pergunta se passou. Cada vontade que passa fica registrada no seu&nbsp;progresso.</p>
+        </div>
+        <div>
+          <div class="iphone"><span class="tela"><img loading="lazy" src="img/vontade.webp" width="880" height="1912" alt="Respiração guiada do Zerei, na fase Solta devagar."></span></div>
+          <span class="exemplo">Tela do app com dados de&nbsp;exemplo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao ceu">
+      <div class="dentro par vira">
+        <div>
+          <h2>Seus dias, <em>sem&nbsp;culpa.</em></h2>
+          <p>Veja há quanto tempo está sem vape, o calendário do mês e a economia&nbsp;estimada.</p>
+          <p>Se um dia você usar, registre. Sem escudo, a sequência recomeça, mas os dias no total, os pontos e as medalhas continuam seus. A cada 7 dias seguidos você ganha um escudo, que protege a sequência num dia difícil. Dá para guardar&nbsp;2.</p>
+        </div>
+        <div>
+          <div class="cartao"><img loading="lazy" src="img/cartao-calendario.webp" width="880" height="768" alt="Calendário de novembro com os 30 dias marcados sem vape."></div>
+          <span class="exemplo">Dados de&nbsp;exemplo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="dentro">
+        <h2>O que muda no <em>corpo.</em></h2>
+        <ul class="corpo">
+          <li><b>24 horas</b><p>Em geral, o nível de nicotina no sangue cai a zero em cerca de 24&nbsp;horas.</p><a href="https://www.cdc.gov/tobacco/about/benefits-of-quitting.html">Fonte: CDC</a></li>
+          <li><b>3 dias</b><p>Os sintomas de abstinência costumam atingir o pico nos 3 primeiros&nbsp;dias.</p><a href="https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet">Fonte: NCI</a></li>
+          <li><b>2 semanas</b><p>Sintomas como dor de cabeça, irritação e sono alterado, quando aparecem, costumam desaparecer em uma a duas&nbsp;semanas.</p><a href="https://www.gov.br/inca/pt-br/assuntos/gestor-e-profissional-de-saude/programa-nacional-de-controle-do-tabagismo/tratamento">Fonte: INCA</a></li>
+          <li><b>1 mês</b><p>Em geral, a intensidade da abstinência cai ao longo do primeiro&nbsp;mês.</p><a href="https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet">Fonte: NCI</a></li>
+        </ul>
+        <p class="nota">São referências gerais, não prazos: cada corpo tem o seu tempo. Quase tudo o que essas fontes medem foi medido em quem parou de fumar cigarro. No app, cada marco de saúde diz em que ele se&nbsp;baseia.</p>
+      </div>
+    </section>
+
+    <section class="secao ceu">
+      <div class="dentro par">
+        <div>
+          <h2>Uma missão <em>por&nbsp;dia.</em></h2>
+          <p>Uma missão curta para preparar o terreno e um <span class="junto">check-in</span> sobre o humor e a vontade do&nbsp;dia.</p>
+          <p>Dias sem vape, <span class="junto">check-ins</span> e vontades vencidas rendem pontos. Os níveis liberam jogos, cores do app e acessórios para a sua&nbsp;nuvem.</p>
+        </div>
+        <div>
+          <div class="cartao"><img loading="lazy" src="img/cartao-hoje.webp" width="880" height="526" alt="Cartão de hoje com a missão Tome o café num lugar diferente e o check-in, os dois feitos."></div>
+          <span class="exemplo">Dados de&nbsp;exemplo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao noite">
+      <div class="dentro">
+        <h2>Só no seu&nbsp;<em>iPhone.</em></h2>
+        <div class="duas">
+          <div><h3>Sem conta e sem&nbsp;login</h3><p>Seus registros ficam no seu iPhone. O Zerei não tem servidor próprio e não envia o que você&nbsp;registra.</p></div>
+          <div><h3>Sem anúncios e sem&nbsp;rastreamento</h3><p>Você pode exportar ou apagar os seus registros no Perfil. A Apple, o RevenueCat e a Expo recebem dados da assinatura e dados técnicos, nunca os seus registros. Veja a <a href="privacidade/">política de&nbsp;privacidade.</a></p></div>
+          <div><h3>Apoio, não&nbsp;tratamento</h3><p>O Zerei não é dispositivo médico, não diagnostica e não substitui o acompanhamento de um&nbsp;profissional.</p></div>
+          <div><h3>Ajuda de uma&nbsp;pessoa</h3><p>O Disque Saúde 136 orienta quem quer parar de fumar, e o SUS oferece tratamento gratuito na Unidade Básica de Saúde. Em emergência, ligue para o SAMU&nbsp;(192).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="perguntas">
+      <div class="dentro">
+        <h2>Perguntas</h2>
+        <div class="perguntas">
+          <details><summary>O Zerei é&nbsp;pago?</summary><p>Sim. O acesso requer assinatura mensal ou anual, com renovação automática. O plano anual tem 7 dias grátis para quem é elegível, e o mensal não tem teste. O preço aparece no app antes da&nbsp;compra.</p></details>
+          <details><summary>Como&nbsp;cancelo?</summary><p>No iPhone, abra Ajustes, toque no seu nome e depois em Assinaturas. A assinatura se renova sozinha, a menos que seja cancelada até 24 horas antes do fim do&nbsp;período.</p></details>
+          <details><summary>Funciona no&nbsp;Android?</summary><p>Por enquanto, só no&nbsp;iPhone.</p></details>
+          <details><summary>E se eu usar o vape de&nbsp;novo?</summary><p>Registre em Usei o vape. Se houver um escudo, ele pode proteger a sequência; sem escudo, ela recomeça. Os dias no total, os pontos e as medalhas continuam. Os marcos de saúde contam a partir do último&nbsp;uso.</p></details>
+          <details><summary>O app garante que eu vou&nbsp;parar?</summary><p>Não. Ele é um apoio. Se está difícil atravessar a vontade, procure também o Disque Saúde 136 ou a Unidade Básica de Saúde perto de&nbsp;você.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="dentro">
+      <ul><li><a href="termos/">Termos de uso</a></li><li><a href="privacidade/">Privacidade</a></li><li><a href="suporte/">Suporte</a></li></ul>
+      <p>Contato: <a href="mailto:alvorlabs@icloud.com">alvorlabs@icloud.com</a></p>
+      <p>© 2026 Alvor Labs. Zerei é para maiores de 18&nbsp;anos.</p>
+    </div>
+  </footer>
 </body>
 </html>
